@@ -17,15 +17,18 @@ export class PublicErrorBoundary extends Component<ErrorBoundaryProps, ErrorBoun
     this.state = { hasError: false };
   }
 
+  // Static method - NO 'override' keyword
   static getDerivedStateFromError(): ErrorBoundaryState {
     return { hasError: true };
   }
 
-  componentDidCatch(error: Error, errorInfo: React.ErrorInfo) {
+  // Instance method - 'override' keyword is required
+  override componentDidCatch(error: Error, errorInfo: React.ErrorInfo) {
     console.error('Public layout error:', error, errorInfo);
   }
 
-  render() {
+  // Instance method - 'override' keyword is required
+  override render() {
     if (this.state.hasError) {
       return this.props.fallback;
     }

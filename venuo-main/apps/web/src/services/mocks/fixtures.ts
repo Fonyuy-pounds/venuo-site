@@ -78,7 +78,7 @@ export const MOCK_CITY_SHOWS: CityShow[] = [
     accessInfo: 'Bonanjo district. Valet parking available.',
     ageAndEntryInfo: '18+ only. Valid government-issued ID required at the door.',
     refundPolicySummary: 'No refunds. Tickets are transferable.',
-    heroImageUrl: '/placeholders/show-hero-placeholder.svg',
+    heroImageUrl: '/placeholders/douala-soul-hero.png',
     ticketCategories: [
       {
         id: 'cat-general',
@@ -116,7 +116,7 @@ export const MOCK_CITY_SHOWS: CityShow[] = [
     accessInfo: 'Boulevard du 20 Mai. Shuttle buses available from major hotels.',
     ageAndEntryInfo: 'Professional event. Student discounts available with valid ID.',
     refundPolicySummary: 'Full refund available up to 7 days before the event.',
-    heroImageUrl: '/placeholders/show-hero-placeholder.svg',
+    heroImageUrl: '/placeholders/yaounde-tech-hero.png',
     ticketCategories: [
       {
         id: 'cat-student',
@@ -154,7 +154,7 @@ export const MOCK_CITY_SHOWS: CityShow[] = [
     accessInfo: 'Near University of Buea main gate. Street parking available.',
     ageAndEntryInfo: '16+ due to mature themes. No recording devices allowed.',
     refundPolicySummary: 'Tickets are non-refundable.',
-    heroImageUrl: '/placeholders/show-hero-placeholder.svg',
+    heroImageUrl: '/placeholders/buea-comedy-hero.png',
     ticketCategories: [
       {
         id: 'cat-early',
@@ -226,7 +226,7 @@ export function mockCreateOrder(totalXaf: number): OrderInitiation {
     orderRef,
     status: 'INITIATED',
     totalXaf,
-    serviceFeeXaf: Math.round(totalXaf * 0.05), // Mock 5% fee
+    serviceFeeXaf: Math.round(totalXaf * 0.05),
     expiresAtUtc,
     holdDurationSeconds: 600,
   };
@@ -278,7 +278,7 @@ const MOCK_FEATURED_SHOWS: EventSummary[] = [
     startsAtUtc: '2026-12-19T20:00:00.000Z',
     timeZone: 'Africa/Douala',
     startingPriceXaf: 10000,
-    heroImageUrl: '/placeholders/show-hero-placeholder.svg',
+    heroImageUrl: '/placeholders/douala-soul-hero.png',
     soldOut: false,
   },
   {
@@ -292,7 +292,7 @@ const MOCK_FEATURED_SHOWS: EventSummary[] = [
     startsAtUtc: '2026-12-26T09:00:00.000Z',
     timeZone: 'Africa/Douala',
     startingPriceXaf: 15000,
-    heroImageUrl: '/placeholders/show-hero-placeholder.svg',
+    heroImageUrl: '/placeholders/yaounde-tech-hero.png',
     soldOut: false,
   },
   {
@@ -306,8 +306,8 @@ const MOCK_FEATURED_SHOWS: EventSummary[] = [
     startsAtUtc: '2026-12-30T18:00:00.000Z',
     timeZone: 'Africa/Douala',
     startingPriceXaf: 3000,
-    heroImageUrl: '/placeholders/show-hero-placeholder.svg',
-    soldOut: true, // Demonstrates sold-out state
+    heroImageUrl: '/placeholders/buea-comedy-hero.png',
+    soldOut: true,
   },
 ];
 
@@ -319,7 +319,7 @@ const MOCK_FEATURED_TOURS: TourSummary[] = [
     artistName: 'Kora Pulse',
     showsCount: 3,
     dateRangeLabel: '12–26 Dec 2026',
-    imageUrl: '/placeholders/show-hero-placeholder.svg',
+    imageUrl: '/placeholders/tour-kora-pulse.png',
   },
   {
     id: 'tour-comedy-2026',
@@ -328,7 +328,7 @@ const MOCK_FEATURED_TOURS: TourSummary[] = [
     artistName: 'Laugh Track Cameroon',
     showsCount: 4,
     dateRangeLabel: '28 Dec 2026 – 05 Jan 2027',
-    imageUrl: '/placeholders/show-hero-placeholder.svg',
+    imageUrl: '/placeholders/tour-comedy.png',
   },
 ];
 
@@ -347,7 +347,7 @@ export const MOCK_TOURS: TourDetail[] = [
     artistName: 'Kora Pulse',
     showsCount: 3,
     dateRangeLabel: '12–26 Dec 2026',
-    imageUrl: '/placeholders/show-hero-placeholder.svg',
+    imageUrl: '/placeholders/tour-kora-pulse.png',
     description:
       'A multi-city acoustic and percussion tour showcasing the rich musical heritage of Cameroon. Each city stop features a unique venue, local opening acts, and exclusive merchandise.',
     stops: [
@@ -387,7 +387,7 @@ export const MOCK_TOURS: TourDetail[] = [
     artistName: 'Laugh Track Cameroon',
     showsCount: 4,
     dateRangeLabel: '28 Dec 2026 – 05 Jan 2027',
-    imageUrl: '/placeholders/show-hero-placeholder.svg',
+    imageUrl: '/placeholders/tour-comedy.png',
     description:
       'The funniest voices in the country are hitting the road. Get ready for a night of non-stop laughter, local flavor, and unforgettable punchlines.',
     stops: [
@@ -438,7 +438,7 @@ export const MOCK_PROFILES: PublicProfile[] = [
     kind: 'organizer',
     verified: true,
     bio: 'A premier event production company hosting live concerts, cultural nights, and artistic showcases in Bamenda and the North West Region.',
-    upcomingShows: MOCK_FEATURED_SHOWS.filter((s) => s.organizerName === 'Nkom Sound Collective'),
+    upcomingShows: MOCK_FEATURED_SHOWS.filter((s) => s.id === 'show-bamenda-001'),
   },
   {
     slug: 'silicon-mountain-hub',
@@ -446,6 +446,6 @@ export const MOCK_PROFILES: PublicProfile[] = [
     kind: 'organizer',
     verified: true,
     bio: 'The leading technology and innovation community in Cameroon, dedicated to connecting founders, developers, and investors to build the future of African tech.',
-    upcomingShows: MOCK_FEATURED_SHOWS.filter((s) => s.organizerName === 'Silicon Mountain Hub'),
+    upcomingShows: MOCK_FEATURED_SHOWS.filter((s) => s.id === 'show-yaounde-001'),
   },
 ];

@@ -67,15 +67,20 @@ export default async function HomePage({
 
   return (
     <div className="mx-auto flex w-full max-w-6xl flex-col gap-8 bg-background px-4 pb-16 pt-6 text-foreground sm:px-6 sm:gap-10">
-      {/* 1. Cinematic hero banner */}
+      {/* 1. Cinematic hero banner (Slideshow) */}
+      {/* We pass the translated text as the first slide. The component will use its beautiful Unsplash defaults for the rest. */}
       <HomeHero
-        heroBadge={t('heroBadge')}
-        heroTitle={t('heroTitle')}
-        heroSubtitle={t('heroSubtitle')}
-        heroCtaLabel={t('heroCta')}
-        heroImageUrl="/placeholders/bamenda-concert-hero.png"
-        heroImageAlt={t('heroTitle')}
-        placeholderNotice={t('heroPlaceholderNotice')}
+        slides={[
+          {
+            heroBadge: t('heroBadge'),
+            heroTitle: t('heroTitle'),
+            heroSubtitle: t('heroSubtitle'),
+            heroCtaLabel: t('heroCta'),
+            heroImageUrl: "/placeholders/bamenda-concert-hero.png",
+            heroImageAlt: t('heroTitle'),
+            placeholderNotice: t('heroPlaceholderNotice'),
+          },
+        ]}
       />
 
       <ToghuDivider variant="dark" />

@@ -17,7 +17,6 @@ export interface HeroSlide {
   placeholderNotice?: string;
 }
 
-// Fictional sample data using high-quality, cinematic stock imagery
 const DEFAULT_HERO_SLIDES: HeroSlide[] = [
   {
     heroBadge: "Featured Event",
@@ -68,7 +67,8 @@ export function HomeHero({ slides = DEFAULT_HERO_SLIDES }: HomeHeroProps) {
     setCurrentIndex((prev) => (prev === slides.length - 1 ? 0 : prev + 1));
   }, [slides.length]);
 
-  const currentSlide = slides[currentIndex];
+  // ✅ FIX: Use non-null assertion operator to tell TypeScript this is safe
+  const currentSlide = slides[currentIndex]!;
 
   return (
     <section
@@ -85,24 +85,17 @@ export function HomeHero({ slides = DEFAULT_HERO_SLIDES }: HomeHeroProps) {
             src={currentSlide.heroImageUrl}
             alt={currentSlide.heroImageAlt}
             fill
-            priority={currentIndex === 0} // Only prioritize the first slide for LCP
+            priority={currentIndex === 0}
             sizes="(max-width: 640px) 100vw, (max-width: 1024px) 100vw, 100vw"
             className="object-cover object-center"
           />
         </div>
 
-        {/* Approved Cinematic Scrim for legibility + subtle brand tint */}
-        <div
-          aria-hidden="true"
-          className="absolute inset-0"
-          style={{
-            backgroundImage: 'var(--scrim-image), linear-gradient(to top, var(--venuo-indigo-900) 0%, transparent 50%)'
-          }}
-        />
+        {/* §4.1.6: ONLY the approved functional image scrim for legibility. */}
+        <div aria-hidden="true" className="absolute inset-0 bg-scrim-image" />
 
         {/* Top Bar: Badge & Placeholder Notice */}
         <div className="absolute top-4 left-4 right-4 z-20 flex items-start justify-between sm:top-6 sm:left-6 sm:right-6">
-          {/* Gold badge with Indigo text for passing contrast (Directive 4.1.3) */}
           <Badge
             variant="accent"
             className="bg-accent text-accent-foreground uppercase tracking-wider text-[10px] sm:text-xs font-bold shadow-sm"
@@ -120,7 +113,6 @@ export function HomeHero({ slides = DEFAULT_HERO_SLIDES }: HomeHeroProps) {
         {/* Bottom Content Overlay */}
         <div className="absolute inset-x-0 bottom-0 z-20 flex flex-col items-start gap-4 p-5 sm:gap-5 sm:p-8 lg:p-10">
           <div className="space-y-3 sm:space-y-4">
-            {/* Display font strictly for the hero headline (Directive 4.1.10) */}
             <h1
               key={`title-${currentIndex}`}
               className="venuo-enter font-display font-bold text-3xl leading-[1.1] tracking-tight text-white sm:text-4xl lg:text-5xl lg:max-w-3xl"
@@ -128,7 +120,6 @@ export function HomeHero({ slides = DEFAULT_HERO_SLIDES }: HomeHeroProps) {
               {currentSlide.heroTitle}
             </h1>
 
-            {/* Interface font for readability, capped width for optimal line length */}
             <p
               key={`subtitle-${currentIndex}`}
               className="venuo-enter font-sans text-base text-white/85 leading-relaxed max-w-[600px] sm:text-lg lg:text-xl"
@@ -138,7 +129,6 @@ export function HomeHero({ slides = DEFAULT_HERO_SLIDES }: HomeHeroProps) {
             </p>
           </div>
 
-          {/* Primary Laterite Action (Directive: One primary action per screen) */}
           <Link
             href="#featured-shows"
             key={`cta-${currentIndex}`}
@@ -154,13 +144,13 @@ export function HomeHero({ slides = DEFAULT_HERO_SLIDES }: HomeHeroProps) {
           </Link>
         </div>
 
-        {/* Navigation Controls (User-controlled, NO auto-advance per Directive 7.1) */}
+        {/* Navigation Controls */}
         <div className="absolute inset-x-0 top-1/2 z-30 flex -translate-y-1/2 justify-between px-2 sm:px-4 pointer-events-none">
           <button
             type="button"
             onClick={goToPrevious}
             aria-label="Previous slide"
-            className="pointer-events-auto flex h-10 w-10 items-center justify-center rounded-full bg-black/60 text-white transition-colors hover:bg-black/80 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring sm:h-12 sm:w-12"
+            className="pointer-events-auto flex h-10 w-10 items-center justify-center rounded-full bg-foreground/60 text-white transition-colors hover:bg-foreground/80 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring sm:h-12 sm:w-12"
           >
             <ChevronLeft className="h-6 w-6" aria-hidden="true" />
           </button>
@@ -168,7 +158,7 @@ export function HomeHero({ slides = DEFAULT_HERO_SLIDES }: HomeHeroProps) {
             type="button"
             onClick={goToNext}
             aria-label="Next slide"
-            className="pointer-events-auto flex h-10 w-10 items-center justify-center rounded-full bg-black/60 text-white transition-colors hover:bg-black/80 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring sm:h-12 sm:w-12"
+            className="pointer-events-auto flex h-10 w-10 items-center justify-center rounded-full bg-foreground/60 text-white transition-colors hover:bg-foreground/80 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring sm:h-12 sm:w-12"
           >
             <ChevronRight className="h-6 w-6" aria-hidden="true" />
           </button>
@@ -184,8 +174,8 @@ export function HomeHero({ slides = DEFAULT_HERO_SLIDES }: HomeHeroProps) {
               aria-label={`Go to slide ${index + 1}`}
               aria-current={index === currentIndex ? 'true' : 'false'}
               className={`h-2 rounded-full transition-all duration-300 ${index === currentIndex
-                ? 'w-6 bg-accent'
-                : 'w-2 bg-white/50 hover:bg-white/80'
+                  ? 'w-6 bg-accent'
+                  : 'w-2 bg-white/50 hover:bg-white/80'
                 }`}
             />
           ))}
